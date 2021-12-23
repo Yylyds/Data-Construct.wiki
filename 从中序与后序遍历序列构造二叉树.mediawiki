@@ -1,0 +1,39 @@
+ /**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+ class Solution {
+ //创建一个哈希表用于存放中序遍历的数组
+    HashMap<Integer,Integer> memo = new HashMap<>();
+    int[] post;
+    public TreeNode buildTree(int[] inorder, int[] postorder) {
+        for(int i = 0;i < inorder.length; i++) memo.put(inorder[i], i);
+        post = postorder;
+        TreeNode root = buildTree(0, inorder.length - 1, 0, post.length - 1);
+        return root;
+    }
+
+    public TreeNode buildTree(int is, int ie, int ps, int pe) {
+ //is：中序序列的第一个元素；ie中序序列的最后一个元素；ps：后序序列的第一个元素；pe：后序序列的最后一个元素。
+   ri根节点的index；
+        if(ie < is || pe < ps) return null;
+        int root = post[pe];
+        int ri = memo.get(root);
+        TreeNode node = new TreeNode(root);
+ //递归左右子树
+        node.left = buildTree(is, ri - 1, ps, ps + ri - is - 1);
+        node.right = buildTree(ri + 1, ie, ps + ri - is, pe - 1);
+        return node;
+    }
+ }
